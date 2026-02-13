@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+<style>
+    body {
+        background: linear-gradient(to right, #ff758c, #ff7eb3);
+        text-align: center;
+        font-family: Arial, sans-serif;
+        color: white;
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    h1 { margin-bottom: 40px; }
+    .btn-container {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+    }
+    .button-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    button {
+        padding: 12px 25px;
+        font-size: 20px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        min-width: 120px;
+        transition: all 0.3s ease;
+    }
+    .yes { background: #ff4b7d; color: white; }
+    .no { background: white; color: #ff4b7d; }
+    .message {
+        font-size: 22px;
+        margin-top: 15px;
+        display: none;
+        max-width: 300px;
+        text-align: center;
+    }
+    .message img {
+        width: 180px;
+        margin-top: 10px;
+        border-radius: 10px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Will you be my Valentine? 💖</h1>
+
+<div class="btn-container">
+    <div class="button-wrapper">
+        <button class="yes" id="yesBtn">Yes ❤️</button>
+        <div class="message" id="yesMsg">
+            <p id="yesText"></p>
+            <img id="yesImg" src="" alt="Yes Image">
+        </div>
+    </div>
+    <div class="button-wrapper">
+        <button class="no" id="noBtn">No 😢</button>
+        <div class="message" id="noMsg">
+            <p id="noText"></p>
+            <img id="noImg" src="" alt="No Image">
+        </div>
+    </div>
+</div>
+
+<script>
+// YES messages
+const yesMessages = [
+    {text: "Happy Valentines Day mrii jaan.....I Love soo much", img: "static/images/4.jpg"},
+    {text: "You are a really very special person in my life, but tum change ho gye ho but phr bii", img: "static/images/5.jpg"},
+    {text: "Happy Valentines Day again Ummmah and miss you sooo much and one last thing tum again both badl gye ho", img: "static/images/6.jpg"}
+];
+let yesIndex = 0;
+
+// NO messages
+const noMessages = [
+    {text: "Yr mat kro click", img: "static/images/1.jpg"},
+    {text: "Mra dil toot rha hy", img: "static/images/2.jpg"},
+    {text: "Ab my roo rha ho", img: "static/images/3.jpg"},
+    {text: "Chlo ab bs kro jaan loo gii yes py click kro", img: "static/images/1.jpg"}
+];
+let noIndex = 0;
+
+const yesBtn = document.getElementById("yesBtn");
+const yesMsg = document.getElementById("yesMsg");
+const yesText = document.getElementById("yesText");
+const yesImg = document.getElementById("yesImg");
+
+const noBtn = document.getElementById("noBtn");
+const noMsg = document.getElementById("noMsg");
+const noText = document.getElementById("noText");
+const noImg = document.getElementById("noImg");
+
+// YES click
+yesBtn.addEventListener("click", () => {
+    yesMsg.style.display = "block"; // show Yes message
+    noMsg.style.display = "none";   // hide No message
+    yesText.textContent = yesMessages[yesIndex].text;
+    yesImg.src = yesMessages[yesIndex].img;
+    yesIndex++;
+    if (yesIndex >= yesMessages.length) yesIndex = 0; // restart after last
+});
+
+// NO click
+noBtn.addEventListener("click", () => {
+    noMsg.style.display = "block";   // show No message
+    yesMsg.style.display = "none";   // hide Yes message
+    noText.textContent = noMessages[noIndex].text;
+    noImg.src = noMessages[noIndex].img;
+    noIndex++;
+    if (noIndex >= noMessages.length) noIndex = 0; // restart after last
+});
+</script>
+
+</body>
+</html>
